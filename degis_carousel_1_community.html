@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0A0E1A;
+    font-family: 'Space Grotesk', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .slide {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px;
+    flex-shrink: 0;
+  }
+
+  /* SLIDE 1  -  Hook */
+  .s1 {
+    background: #0A0E1A;
+    border: 1px solid #1E2535;
+  }
+  .s1 .bg-number {
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Space Mono', monospace;
+    font-size: 520px;
+    font-weight: 700;
+    color: #9DC41A;
+    opacity: 0.06;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .s1 .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: #9DC41A;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+  .s1 h1 {
+    font-size: 78px;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.05;
+    max-width: 800px;
+  }
+  .s1 h1 span { color: #9DC41A; }
+  .s1 .sub {
+    margin-top: 36px;
+    font-size: 24px;
+    color: #8A9CC2;
+    font-weight: 400;
+    max-width: 640px;
+    line-height: 1.5;
+  }
+  .s1 .source-tag {
+    position: absolute;
+    bottom: 60px;
+    left: 80px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: #3A4A6B;
+    letter-spacing: 1px;
+  }
+  .s1 .degis-badge {
+    position: absolute;
+    top: 60px;
+    right: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .s1 .degis-badge .d-box {
+    background: #9DC41A;
+    color: #0A0E1A;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 18px;
+    padding: 6px 14px;
+    letter-spacing: 2px;
+  }
+  .s1 .degis-badge .d-sub {
+    font-size: 10px;
+    color: #3A4A6B;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+    text-align: right;
+  }
+
+  /* SLIDE 2  -  Big stat: 3x */
+  .s2 {
+    background: #9DC41A;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 80px;
+  }
+  .s2 .slide-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: #0A0E1A;
+    letter-spacing: 3px;
+    opacity: 0.5;
+  }
+  .s2 .big-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 340px;
+    font-weight: 700;
+    color: #0A0E1A;
+    line-height: 0.85;
+    opacity: 0.12;
+    position: absolute;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .s2 .content {
+    position: relative;
+    z-index: 2;
+  }
+  .s2 .stat-line {
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+    margin: 60px 0 30px;
+  }
+  .s2 .num {
+    font-family: 'Space Mono', monospace;
+    font-size: 200px;
+    font-weight: 700;
+    color: #0A0E1A;
+    line-height: 0.9;
+  }
+  .s2 .times {
+    font-family: 'Space Mono', monospace;
+    font-size: 100px;
+    font-weight: 700;
+    color: #0A0E1A;
+    line-height: 1;
+    opacity: 0.7;
+    margin-left: 8px;
+    align-self: flex-start;
+    margin-top: 30px;
+  }
+  .s2 h2 {
+    font-size: 46px;
+    font-weight: 600;
+    color: #0A0E1A;
+    line-height: 1.2;
+    max-width: 780px;
+  }
+  .s2 .context {
+    font-size: 22px;
+    color: #0A0E1A;
+    opacity: 0.65;
+    margin-top: 20px;
+    font-weight: 400;
+  }
+  .s2 .badge-dark {
+    background: #0A0E1A;
+    color: #9DC41A;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 8px 16px;
+    display: inline-block;
+  }
+
+  /* SLIDE 3  -  Student job stat */
+  .s3 {
+    background: #0A0E1A;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .s3 .top { display: flex; flex-direction: column; gap: 16px; }
+  .s3 .slide-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: #9DC41A;
+    letter-spacing: 3px;
+    opacity: 0.6;
+  }
+  .s3 .eyebrow {
+    font-size: 18px;
+    color: #8A9CC2;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .s3 .compare-block {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin: 20px 0;
+  }
+  .s3 .compare-item {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .s3 .pct {
+    font-family: 'Space Mono', monospace;
+    font-size: 96px;
+    font-weight: 700;
+    line-height: 1;
+    min-width: 280px;
+  }
+  .s3 .pct.up { color: #9DC41A; }
+  .s3 .pct.down { color: #FF4D6D; }
+  .s3 .bar-wrap { flex: 1; }
+  .s3 .bar {
+    height: 12px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+  .s3 .bar.green { background: #9DC41A; width: 84%; }
+  .s3 .bar.red { background: #FF4D6D; width: 28%; }
+  .s3 .bar-label {
+    font-size: 22px;
+    color: #E0E8FF;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .s3 .footnote {
+    font-size: 18px;
+    color: #3A4A6B;
+    font-weight: 400;
+    font-style: italic;
+    border-top: 1px solid #1E2535;
+    padding-top: 28px;
+  }
+
+  /* SLIDE 4  -  German language */
+  .s4 {
+    background: #0D1226;
+  }
+  .s4 .slide-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: #9DC41A;
+    letter-spacing: 3px;
+    opacity: 0.6;
+    margin-bottom: 50px;
+  }
+  .s4 .big-stat {
+    font-family: 'Space Mono', monospace;
+    font-size: 160px;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 0.9;
+    margin-bottom: 0;
+  }
+  .s4 .big-stat span { color: #9DC41A; }
+  .s4 .of-label {
+    font-size: 28px;
+    color: #8A9CC2;
+    font-weight: 400;
+    margin-bottom: 48px;
+    padding-left: 4px;
+  }
+  .s4 .insight-box {
+    background: #141C35;
+    border-left: 5px solid #9DC41A;
+    padding: 32px 36px;
+    margin-top: 20px;
+  }
+  .s4 .insight-box p {
+    font-size: 26px;
+    color: #E0E8FF;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+  .s4 .insight-box strong { color: #9DC41A; }
+  .s4 .subnote {
+    margin-top: 28px;
+    font-size: 20px;
+    color: #8A9CC2;
+    line-height: 1.5;
+  }
+  .s4 .subnote strong { color: #FFFFFF; }
+
+  /* SLIDE 5  -  Network */
+  .s5 {
+    background: #9DC41A;
+    justify-content: flex-end;
+    flex-direction: column;
+  }
+  .s5 .bg-word {
+    position: absolute;
+    top: -60px;
+    left: -20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 210px;
+    font-weight: 700;
+    color: #0A0E1A;
+    opacity: 0.07;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .s5 .slide-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: #0A0E1A;
+    letter-spacing: 3px;
+    opacity: 0.4;
+    margin-bottom: 32px;
+  }
+  .s5 .quote {
+    font-size: 58px;
+    font-weight: 700;
+    color: #0A0E1A;
+    line-height: 1.1;
+    max-width: 900px;
+    margin-bottom: 36px;
+  }
+  .s5 .quote em { font-style: italic; font-weight: 300; }
+  .s5 .sub-text {
+    font-size: 24px;
+    color: #0A0E1A;
+    opacity: 0.7;
+    line-height: 1.5;
+    max-width: 800px;
+    margin-bottom: 60px;
+  }
+  .s5 .pill {
+    background: #0A0E1A;
+    color: #9DC41A;
+    font-family: 'Space Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 2px;
+    padding: 10px 22px;
+    display: inline-block;
+  }
+
+  /* SLIDE 6  -  Self-efficacy / mindset */
+  .s6 {
+    background: #0A0E1A;
+    justify-content: center;
+  }
+  .s6 .slide-num {
+    position: absolute;
+    top: 72px;
+    left: 80px;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: #9DC41A;
+    letter-spacing: 3px;
+    opacity: 0.6;
+  }
+  .s6 .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    width: 100%;
+  }
+  .s6 .card {
+    background: #0D1425;
+    border: 1px solid #1E2535;
+    padding: 44px 40px;
+  }
+  .s6 .card.accent { border-color: #9DC41A; }
+  .s6 .card .icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .s6 .card h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 15px;
+    color: #9DC41A;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .s6 .card p {
+    font-size: 24px;
+    color: #E0E8FF;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+  .s6 .card p strong { color: #9DC41A; }
+
+  /* SLIDE 7  -  CTA */
+  .s7 {
+    background: #0A0E1A;
+    justify-content: space-between;
+    flex-direction: column;
+  }
+  .s7 .top-rule {
+    width: 100%;
+    height: 5px;
+    background: #9DC41A;
+  }
+  .s7 .center-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .s7 .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: #9DC41A;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+  .s7 h2 {
+    font-size: 68px;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.05;
+    max-width: 860px;
+    margin-bottom: 36px;
+  }
+  .s7 h2 span { color: #9DC41A; }
+  .s7 .desc {
+    font-size: 24px;
+    color: #8A9CC2;
+    line-height: 1.5;
+    max-width: 720px;
+    margin-bottom: 60px;
+  }
+  .s7 .cta-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .s7 .cta-btn {
+    background: #9DC41A;
+    color: #0A0E1A;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 2px;
+    padding: 22px 44px;
+    display: inline-block;
+    text-transform: uppercase;
+  }
+  .s7 .handle {
+    font-family: 'Space Mono', monospace;
+    font-size: 16px;
+    color: #3A4A6B;
+    letter-spacing: 2px;
+  }
+  .s7 .bottom-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-bottom: 10px;
+  }
+  .s7 .bottom-meta .source {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: #1E2535;
+    letter-spacing: 1px;
+  }
+  .s7 .bottom-meta .degis-tag {
+    background: #9DC41A;
+    color: #0A0E1A;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 16px;
+    letter-spacing: 2px;
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: HOOK -->
+<div class="slide s1">
+  <div class="bg-number">6K</div>
+  <div class="degis-badge">
+    <div class="d-box">DEGIS</div>
+    <div class="d-sub">POLICY LAB × STIFTERVERBAND</div>
+  </div>
+  <div class="tag">NEW RESEARCH  -  2026</div>
+  <h1>We surveyed <span>6,418</span> internationals in Germany.<br>Here's what actually gets you hired.</h1>
+  <p class="sub">Data from international students, jobseekers and professionals across 134 countries. Swipe for the numbers that matter.</p>
+  <p class="source-tag">Source: Stifterverband / DEGIS Discussion Paper No.3, May 2026</p>
+</div>
+
+<!-- SLIDE 2: 3X STAT -->
+<div class="slide s2">
+  <div class="big-num">3</div>
+  <div class="slide-num">01 / 06</div>
+  <div class="content">
+    <div class="stat-line">
+      <span class="num">3</span><span class="times">×</span>
+    </div>
+    <h2>more likely to get hired if you studied in Germany first.</h2>
+    <p class="context">Internationals who immigrated through higher education transition into employment three times as often as those who came directly to job-hunt.</p>
+  </div>
+  <div class="badge-dark">THE EDUCATION ADVANTAGE</div>
+</div>
+
+<!-- SLIDE 3: STUDENT JOB SPLIT -->
+<div class="slide s3">
+  <div class="top">
+    <div class="slide-num">02 / 06</div>
+    <div class="eyebrow">Your student job is a career decision</div>
+  </div>
+  <div class="compare-block">
+    <div class="compare-item">
+      <div class="pct up">+84%</div>
+      <div class="bar-wrap">
+        <div class="bar green"></div>
+        <div class="bar-label">higher chance of employment<br><span style="color:#9DC41A;font-weight:600;">Field-related Werkstudent job</span></div>
+      </div>
+    </div>
+    <div class="compare-item">
+      <div class="pct down">−28%</div>
+      <div class="bar-wrap">
+        <div class="bar red"></div>
+        <div class="bar-label">lower chance of employment<br><span style="color:#FF4D6D;font-weight:600;">Delivery, cashier, unrelated side jobs</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="footnote">The right experience opens doors. The wrong one can close them. Choose where you spend your hours.</p>
+</div>
+
+<!-- SLIDE 4: LANGUAGE -->
+<div class="slide s4">
+  <div class="slide-num">03 / 06</div>
+  <div class="big-stat"><span>80</span>%</div>
+  <p class="of-label">of internationals study in English.</p>
+  <div class="insight-box">
+    <p>Yet employed internationals score <strong>significantly higher on German</strong> than those still job-seeking  -  even when their actual job is in English.</p>
+  </div>
+  <p class="subnote">Only <strong>14.5%</strong> have mandatory German in their curriculum. The language that unlocks the labour market is being left to individual willpower. That needs to change.</p>
+</div>
+
+<!-- SLIDE 5: NETWORK -->
+<div class="slide s5">
+  <div class="bg-word">NETWORK<br>NETWORK<br>NETWORK</div>
+  <div class="slide-num">04 / 06</div>
+  <p class="quote">Your network is <em>the</em> single biggest predictor of salary, workplace integration, and job satisfaction.</p>
+  <p class="sub-text">Strong professional connections with Germans explain higher starting pay, easier workplace integration, and greater satisfaction with life in Germany  -  more than any other single factor.</p>
+  <div class="pill">BUILD IT BEFORE YOU NEED IT</div>
+</div>
+
+<!-- SLIDE 6: MINDSET CARDS -->
+<div class="slide s6">
+  <div class="slide-num">05 / 06</div>
+  <div class="grid">
+    <div class="card accent">
+      <span class="icon">🎯</span>
+      <h3>Self-Efficacy</h3>
+      <p>Those who believe they <strong>can navigate obstacles</strong> enter the labour market faster. Confidence isn't soft  -  it's data-backed.</p>
+    </div>
+    <div class="card">
+      <span class="icon">📄</span>
+      <h3>Master's Edge</h3>
+      <p>Master's graduates find employment <strong>1.6× more often</strong> than bachelor's graduates and earn a meaningfully higher starting salary.</p>
+    </div>
+    <div class="card">
+      <span class="icon">🔬</span>
+      <h3>Thesis With A Company</h3>
+      <p><strong>38.8%</strong> of employed internationals wrote their final thesis at a company. Among jobseekers? Only 30.4%.</p>
+    </div>
+    <div class="card">
+      <span class="icon">🇩🇪</span>
+      <h3>Stay Longer, Win More</h3>
+      <p>Time in Germany compounds: <strong>language, network, experience</strong>  -  all grow together. The investment is real.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7: CTA -->
+<div class="slide s7">
+  <div class="top-rule"></div>
+  <div class="center-content">
+    <div class="tag">DEGIS POLICY LAB</div>
+    <h2>You are not a <span>statistic.</span><br>You are the evidence base.</h2>
+    <p class="desc">DEGIS turns lived experience into research that changes systems  -  curricula, visa policy, company behaviour, and university support. Follow for more data that puts international talent first.</p>
+    <div class="cta-row">
+      <div class="cta-btn">FOLLOW DEGIS</div>
+      <div class="handle">@DEGIS_DE</div>
+    </div>
+  </div>
+  <div class="bottom-meta">
+    <span class="source">Source: Stifterverband / Fintiba, 2026 · N = 6,418 · 134 countries</span>
+    <span class="degis-tag">DEGIS</span>
+  </div>
+</div>
+
+</body>
+</html>
